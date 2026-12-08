@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대안가족을 찾아서</title>
+<meta name="claude:search" content="“대안가족을 찾아서” 세계관의 자작캐릭터를 여러 명이 함께 정리하는 공동 편집 도감 사이트. 홈에는 세계관 소개가 있고 캐릭터 탭에서 카드 목록과 소개 페이지를 본다. 로그인한 사람은 누구나 캐릭터 카드를 추가하고 소개 페이지의 설정을 수정할 수 있다. 캐릭터 위키, OC 설정집과 비슷하다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f5;--card:#fff;--fg:#26232b;--mut:#7b7683;--line:#e6e1da;--acc:#7c5cd6;--accfg:#fff;--danger:#c4413a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17151b;--card:#211e28;--fg:#eeeaf3;--mut:#9a94a6;--line:#332f3c;--acc:#a78bfa;--accfg:#17151b;--danger:#ef7d76;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17151b;--card:#211e28;--fg:#eeeaf3;--mut:#9a94a6;--line:#332f3c;--acc:#a78bfa;--accfg:#17151b;--danger:#ef7d76;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:22px;margin:0;flex:1;cursor:pointer}
+button,input,textarea{font:inherit;color:inherit}
+.btn{background:var(--acc);color:var(--accfg);border:0;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--danger);border:1px solid var(--danger)}
+input[type=text],textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+textarea{min-height:90px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .12s}
+.card:hover{transform:translateY(-2px)}
+.av{height:110px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700;color:#fff}
+.card .b{padding:10px 12px}
+.card .n{font-weight:700}
+.mut{color:var(--mut);font-size:13px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.hero{border-radius:16px;padding:28px 20px;color:#fff;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.hero .av{width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.25);font-size:42px;flex:none}
+.hero h2{margin:0;font-size:26px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
+.sec h3{margin:0 0 6px;font-size:13px;color:var(--mut);font-weight:600}
+.sec p{margin:0;white-space:pre-wrap}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+.empty{text-align:center;padding:50px 10px;color:var(--mut)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.sw button.on{border-color:var(--fg)}
+.tabs{display:flex;gap:6px;width:100%}.tabs .on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.world{font-size:16px;line-height:1.8}
+.sh{display:flex;align-items:center;justify-content:space-between;margin:26px 0 0}.sh h3{margin:0}
+#login{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+#login[hidden]{display:none}
+#login .box{width:100%;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+#login h2{margin:0 0 4px}#login input{margin-top:10px}#login .btn{width:100%;margin-top:14px}#lmsg{color:var(--danger);font-size:13px;margin-top:10px;min-height:1em}
+
+/* ===== 대안가족 테마 ===== */
+:root{--bg:#fbf4ec;--card:#fffdf9;--fg:#3a2f2a;--mut:#8d7d72;--line:#eadccd;--acc:#d9705a;--accfg:#fff;--danger:#c4413a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1714;--card:#2a211d;--fg:#f4e9df;--mut:#b4a395;--line:#3d312b;--acc:#f0937d;--accfg:#2a1510}}
+:root[data-theme="dark"]{--bg:#1d1714;--card:#2a211d;--fg:#f4e9df;--mut:#b4a395;--line:#3d312b;--acc:#f0937d;--accfg:#2a1510}
+body{font-family:"Gowun Dodum",-apple-system,"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;background-image:radial-gradient(circle at 8% 0%,rgba(233,160,120,.2),transparent 38%),radial-gradient(circle at 100% 18%,rgba(143,174,126,.16),transparent 34%);background-attachment:fixed}
+h1,h2,#login h2{font-family:"Gowun Batang","Noto Serif KR",serif}
+h1{font-size:26px;letter-spacing:-.01em}
+header{padding-bottom:14px;border-bottom:1px dashed var(--line);margin-bottom:22px}
+.btn{border-radius:99px;padding:8px 16px;box-shadow:0 2px 8px rgba(217,112,90,.28);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(217,112,90,.32)}
+.btn.ghost,.btn.danger{box-shadow:none;background:var(--card)}
+.tabs{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px;gap:4px}
+.tabs .btn.ghost{flex:1;border:0;background:transparent;box-shadow:none;color:var(--mut)}
+.tabs .btn.on{background:var(--acc);color:var(--accfg);box-shadow:0 2px 8px rgba(217,112,90,.3)}
+input[type=text],textarea,#login input{border-radius:12px}
+.card{border-radius:18px;box-shadow:0 2px 10px rgba(80,50,30,.07)}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(80,50,30,.15)}
+.card .av{height:120px;text-shadow:0 2px 8px rgba(0,0,0,.18)}
+.av{position:relative;font-family:"Gowun Batang",serif}
+.av::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.4),transparent 58%);pointer-events:none}
+.card .n{font-family:"Gowun Batang",serif;font-size:17px}
+.tag{border:0;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--fg);padding:2px 10px}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:34px 26px;box-shadow:0 10px 30px rgba(217,112,90,.25)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.hero::before{width:200px;height:200px;right:-50px;top:-70px}.hero::after{width:120px;height:120px;right:90px;bottom:-60px}
+.hero>*{position:relative;z-index:1}
+.hero h2{font-size:32px;margin:0 0 6px;text-shadow:0 2px 10px rgba(0,0,0,.15)}
+.hero .tag{background:rgba(255,255,255,.24)!important;color:#fff!important}
+.sec{border-radius:18px;box-shadow:0 1px 8px rgba(80,50,30,.05);padding:16px 20px}
+.sec h3{color:var(--acc);font-weight:700;letter-spacing:.06em}
+.world{font-family:"Gowun Batang","Noto Serif KR",serif;font-size:17px;line-height:2}
+.sh h3{font-family:"Gowun Batang",serif;font-size:19px;color:var(--fg)}
+#login .box{border-radius:24px;box-shadow:0 16px 40px rgba(80,50,30,.15)}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.stand{display:block;max-width:100%;max-height:560px;margin:8px auto 0;object-fit:contain}.stand.sm{max-height:160px;margin:6px 0}
+.exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:6px}
+.ex img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:12px;background:color-mix(in srgb,var(--acc) 10%,transparent);cursor:pointer;display:block}
+.ex .mut{text-align:center;margin-top:2px}.ex input{margin-top:4px;padding:5px 8px}
+.lb{position:fixed;inset:0;z-index:98;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
+.ex.pick{cursor:pointer}.ex.sel img{outline:2px solid var(--acc);outline-offset:2px}.stand{cursor:zoom-in}
+</style>
+</head>
+<body>
+<div id="login"><div class="box">
+  <div id="s1"><h2>🏡 대안가족을 찾아서</h2><div class="mut">멤버 전용이에요. 받은 이메일과 비밀번호로 로그인하세요.</div>
+    <input type="text" id="em" placeholder="이메일" autocomplete="username">
+    <input type="password" id="pw" placeholder="비밀번호" autocomplete="current-password" style="width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px">
+    <button class="btn" id="go">로그인</button></div>
+  <div id="s2" hidden><h2>처음 오셨네요</h2><div class="mut">다른 멤버에게 보일 닉네임을 정해주세요.</div>
+    <input type="text" id="nick" placeholder="닉네임"><button class="btn" id="nickgo">시작하기</button></div>
+  <div id="lmsg"></div>
+</div></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,collection,setDoc,deleteDoc,getDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+// ▼ Firebase 콘솔 > 프로젝트 설정 > 내 앱(웹)에서 복사한 값으로 바꿔주세요
+const firebaseConfig={ apiKey: "AIzaSyCtL1tT6RlCMQjFNc2XjDaOOhJpmsZ_ry4",
+  authDomain: "family-3659d.firebaseapp.com",
+  projectId: "family-3659d",
+  storageBucket: "family-3659d.firebasestorage.app",
+  messagingSenderId: "864038101145",
+  appId: "1:864038101145:web:7dd075b89883935cdb9808"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),fs=getFirestore(app);
+const $=id=>document.getElementById(id),ov=$("login"),msg=$("lmsg");
+let ready,resolveReady;ready=new Promise(r=>resolveReady=r);
+$("go").onclick=()=>{msg.textContent="";signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value).catch(()=>{msg.textContent="이메일이나 비밀번호를 확인해 주세요."})};
+$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click()});
+$("logout").onclick=()=>signOut(auth).then(()=>location.reload());
+onAuthStateChanged(auth,async u=>{
+  if(!u){ov.hidden=false;$("s1").hidden=false;$("s2").hidden=true;return}
+  let name=null;
+  try{const s=await getDoc(doc(fs,"users/"+u.uid));name=s.exists()?s.data().name:null}
+  catch(e){msg.textContent="이 계정은 사용 권한이 없어요.";$("s1").hidden=false;$("s2").hidden=true;await signOut(auth);return}
+  if(!name){
+    $("s1").hidden=true;$("s2").hidden=false;
+    name=await new Promise(res=>{$("nickgo").onclick=async()=>{const n=$("nick").value.trim();if(!n)return;await setDoc(doc(fs,"users/"+u.uid),{name:n});res(n)}});
+  }
+  ov.hidden=true;$("logout").hidden=false;resolveReady({u,name});
+});
+const wrapDoc=r=>({get:()=>getDoc(r).then(s=>({exists:s.exists(),data:()=>s.data()})),set:d=>setDoc(r,d),delete:()=>deleteDoc(r),onSnapshot:(n,e)=>onSnapshot(r,s=>n({exists:s.exists(),data:()=>s.data()}),e)});
+const db={doc:p=>wrapDoc(doc(fs,p)),collection:p=>{const c=collection(fs,p);return{onSnapshot:(n,e)=>onSnapshot(c,s=>n({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()}))}),e)}}};
+const userApi=r=>({id:async()=>r.u.uid,me:async()=>({id:r.u.uid,name:r.name}),profiles:async ids=>{const o={};await Promise.all(ids.map(async i=>{try{const s=await getDoc(doc(fs,"users/"+i));o[i]={name:s.exists()?s.data().name:""}}catch(e){o[i]={name:""}}}));return o}});
+window.claude={use:async n=>{if(n==="db"){await ready;return db}if(n==="user")return userApi(await ready);return null}};
+</script>
+<div class="wrap">
+  <header>
+    <h1 id="home">🏡 대안가족을 찾아서</h1>
+    <span class="mut" id="who"></span><button class="btn ghost" id="logout" hidden>로그아웃</button>
+    <nav class="tabs" id="tabs"><button class="btn ghost" data-t="home">🏠 홈</button><button class="btn ghost" data-t="characters">👥 캐릭터</button></nav>
+  </header>
+  <div id="app"><div class="empty">불러오는 중…</div></div>
+</div>
+<script type="module">
+const COLORS=["#d9705a","#e8a15b","#8fae7e","#6fa5a0","#8b87c9","#c97fa5"];
+const FIELDS=[["species","종족/종류"],["age","나이"],["role","역할/직업"],["height","키"]];
+const LONG=[["appearance","외모"],["personality","성격"],["backstory","배경 이야기"],["relations","관계"],["notes","기타 메모"]];
+let db=null,user=null,myId=null,chars=[],loaded=false,editing=false,draft=null,confirmDel=false,q="",site={},editSite=null;
+const app=document.getElementById("app");
+
+function el(t,props={},...kids){const e=document.createElement(t);for(const k in props){if(k==="class")e.className=props[k];else if(k.startsWith("on"))e.addEventListener(k.slice(2),props[k]);else e.setAttribute(k,props[k]);}for(const c of kids.flat())if(c!=null)e.append(c.nodeType?c:document.createTextNode(c));return e}
+function nav(h){location.hash=h}
+function curId(){const h=location.hash.slice(1);return h.startsWith("c-")?h.slice(2):null}
+function tagsOf(s){return (s||"").split(",").map(x=>x.trim()).filter(Boolean)}
+async function nameOf(id){if(!id||!user)return"";try{const p=await user.profiles([id]);return p[id]&&p[id].name||"누군가"}catch(e){return"누군가"}}
+
+function render(){
+  setTabs();
+  if(!db){app.replaceChildren(el("div",{class:"empty"},"로그인이 필요해요. claude.ai에 로그인한 상태에서 열어주세요."));return}
+  if(!loaded){app.replaceChildren(el("div",{class:"empty"},"불러오는 중…"));return}
+  const id=curId();
+  if(id){const c=chars.find(x=>x.id===id);return renderDetail(c,id)}
+  if(location.hash.slice(1)==="characters")return renderHome();
+  renderWorld();
+}
+
+function renderHome(){
+  editing=false;confirmDel=false;
+  const search=el("input",{type:"text",placeholder:"이름·태그 검색",value:q,oninput:e=>{q=e.target.value;fillGrid()}});
+  const add=el("button",{class:"btn",onclick:newChar},"＋ 새 캐릭터");
+  const grid=el("div",{class:"grid",id:"grid"});
+  app.replaceChildren(el("div",{class:"row"},el("div",{style:"flex:1;min-width:160px"},search),add),el("div",{class:"mut"},"캐릭터 "+chars.length+"명"),grid);
+  fillGrid();
+}
+function setTabs(){const t=(curId()||location.hash.slice(1)==="characters")?"characters":"home";document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
+function cardOf(c){return el("div",{class:"card",onclick:()=>nav("c-"+c.id)},el("div",{class:"av",style:"background:"+(c.color||COLORS[0])},(c.icon?el("img",{src:c.icon,alt:""}):(c.name||"?").charAt(0))),el("div",{class:"b"},el("div",{class:"n"},c.name||"이름 없음"),el("div",{class:"mut"},c.tagline||c.species||"")))}
+function renderWorld(){
+  editing=false;confirmDel=false;
+  const acts=el("div",{class:"row"});
+  if(!editSite){
+    acts.append(el("button",{class:"btn ghost",onclick:()=>{editSite={title:site.title||"",tagline:site.tagline||"",world:site.world||""};render()}},"✎ 소개 수정"));
+    const recent=[...chars].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,4);
+    app.replaceChildren(
+      el("div",{class:"hero",style:"background:linear-gradient(135deg,"+COLORS[0]+","+COLORS[1]+");display:block"},
+        el("h2",{},site.title||"대안가족을 찾아서"),el("div",{},site.tagline||"")),
+      el("div",{class:"sec"},el("h3",{},"세계관"),site.world?el("p",{class:"world"},site.world):el("p",{class:"mut"},"아직 세계관 설명이 없어요. '소개 수정'으로 적어 보세요.")),
+      acts,
+      el("div",{class:"sh"},el("h3",{},"최근 캐릭터"),el("button",{class:"btn ghost",onclick:()=>nav("characters")},"전체 보기 →")),
+      recent.length?el("div",{class:"grid"},...recent.map(cardOf)):el("div",{class:"empty"},"아직 캐릭터가 없어요. 캐릭터 탭에서 추가해 보세요!"));
+  }else{
+    acts.append(el("button",{class:"btn",onclick:saveSite},"저장"),el("button",{class:"btn ghost",onclick:()=>{editSite=null;render()}},"취소"));
+    const f=(k,l,ta)=>[el("label",{},l),el(ta?"textarea":"input",Object.assign({oninput:e=>{editSite[k]=e.target.value}},ta?{style:"min-height:220px"}:{type:"text",value:editSite[k]||""}),ta?editSite[k]||"":null)];
+    app.replaceChildren(acts,el("div",{class:"sec"},...f("title","사이트/세계 이름"),...f("tagline","한 줄 소개"),...f("world","세계관 설명",true)));
+  }
+}
+async function saveSite(){
+  try{await db.doc("site/home").set({...editSite,updatedBy:myId,updatedAt:Date.now()});site={...editSite};editSite=null;render()}catch(e){alert("저장하지 못했어요: "+(e.message||e.code))}
+}
+function fillGrid(){
+  const g=document.getElementById("grid");if(!g)return;
+  const k=q.trim().toLowerCase();
+  const list=chars.filter(c=>!k||(c.name+" "+(c.tags||"")+" "+(c.species||"")).toLowerCase().includes(k))
+    .sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  if(!list.length){g.replaceChildren(el("div",{class:"empty",style:"grid-column:1/-1"},chars.length?"검색 결과가 없어요.":"아직 캐릭터가 없어요. 첫 캐릭터를 추가해 보세요!"));return}
+  g.replaceChildren(...list.map(c=>el("div",{class:"card",onclick:()=>nav("c-"+c.id)},
+    el("div",{class:"av",style:"background:"+(c.color||COLORS[0])},(c.icon?el("img",{src:c.icon,alt:""}):(c.name||"?").charAt(0))),
+    el("div",{class:"b"},el("div",{class:"n"},c.name||"이름 없음"),el("div",{class:"mut"},c.tagline||c.species||""),
+      el("div",{class:"tags"},...tagsOf(c.tags).slice(0,3).map(t=>el("span",{class:"tag"},t)))))));
+}
+
+async function newChar(){
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  const c={name:"새 캐릭터",tagline:"",color:COLORS[Math.floor(Math.random()*COLORS.length)],createdBy:myId,updatedBy:myId,updatedAt:Date.now()};
+  try{await db.doc("characters/"+id).set(c);editing=true;draft={...c,expressions:(c.expressions||[]).map(x=>({...x}))};nav("c-"+id)}catch(e){alert("저장하지 못했어요: "+(e.message||e.code))}
+}
+
+function renderDetail(c,id){
+  if(!c){app.replaceChildren(el("div",{class:"empty"},"캐릭터를 찾을 수 없어요. ",el("button",{class:"btn ghost",onclick:()=>nav("characters")},"목록으로")));return}
+  if(editing&&(!draft||draft._id!==id)){draft={...c,expressions:(c.expressions||[]).map(x=>({...x}))}}
+  if(editing)draft._id=id;
+  const d=editing?draft:c;
+  const back=el("button",{class:"btn ghost",onclick:()=>nav("characters")},"← 목록");
+  const acts=el("div",{class:"row"},back);
+  if(!editing){
+    acts.append(el("button",{class:"btn",onclick:()=>{editing=true;draft={...c,expressions:(c.expressions||[]).map(x=>({...x})),_id:id};render()}},"✎ 수정"));
+  }else{
+    acts.append(el("button",{class:"btn",onclick:()=>save(id)},"저장"),el("button",{class:"btn ghost",onclick:cancelEdit},"취소"));
+    if(!confirmDel)acts.append(el("button",{class:"btn danger",onclick:()=>{confirmDel=true;render()}},"삭제"));
+    else acts.append(el("span",{class:"mut"},"정말 삭제할까요?"),el("button",{class:"btn danger",onclick:()=>del(id)},"삭제 확인"),el("button",{class:"btn ghost",onclick:()=>{confirmDel=false;render()}},"아니요"));
+  }
+  const meta=el("div",{class:"mut",style:"margin-top:10px"});
+  if(c.updatedBy)nameOf(c.updatedBy).then(n=>{meta.textContent="마지막 수정: "+n+" · "+new Date(c.updatedAt).toLocaleString("ko-KR")});
+  if(!editing){
+    const facts=FIELDS.filter(f=>d[f[0]]).map(f=>el("div",{class:"sec",style:"margin:0"},el("h3",{},f[1]),el("p",{},d[f[0]])));
+    const secs=LONG.filter(f=>d[f[0]]).map(f=>el("div",{class:"sec"},el("h3",{},f[1]),el("p",{},d[f[0]])));
+    app.replaceChildren(acts,
+      el("div",{class:"hero",style:"background:"+(d.color||COLORS[0])},el("div",{class:"av"},(d.icon?el("img",{src:d.icon,alt:""}):(d.name||"?").charAt(0))),
+        el("div",{},el("h2",{},d.name||"이름 없음"),el("div",{},d.tagline||""),el("div",{class:"tags"},...tagsOf(d.tags).map(t=>el("span",{class:"tag",style:"color:#fff;border-color:rgba(255,255,255,.5)"},t))))),
+      imgBlock(d),facts.length?el("div",{class:"facts"},...facts):"",
+      ...secs,
+      !facts.length&&!secs.length?el("div",{class:"empty"},"아직 적힌 설정이 없어요. 수정 버튼으로 채워 보세요."):"",
+      meta);
+  }else{
+    const inp=(k,l)=>[el("label",{},l),el("input",{type:"text",value:d[k]||"",oninput:e=>{draft[k]=e.target.value}})];
+    const area=(k,l)=>[el("label",{},l),el("textarea",{oninput:e=>{draft[k]=e.target.value}},d[k]||"")];
+    const sw=el("div",{class:"sw"},...COLORS.map(col=>el("button",{class:col===d.color?"on":"",style:"background:"+col,onclick:e=>{draft.color=col;e.target.parentNode.querySelectorAll("button").forEach(b=>b.classList.remove("on"));e.target.classList.add("on")}})));
+    app.replaceChildren(acts,el("div",{class:"sec"},...imgEditor()),el("div",{class:"sec"},
+      ...inp("name","이름"),...inp("tagline","한 줄 소개"),el("label",{},"대표 색"),sw,
+      ...FIELDS.flatMap(f=>inp(f[0],f[1])),...inp("tags","태그 (쉼표로 구분)"),...LONG.flatMap(f=>area(f[0],f[1]))));
+  }
+}
+
+async function save(id){
+  const o={...draft};delete o._id;delete o._added;o.updatedBy=myId;o.updatedAt=Date.now();
+  if(!(o.name||"").trim())o.name="이름 없음";
+  try{const old=chars.find(x=>x.id===id)||{};await db.doc("characters/"+id).set(o);await cleanup(old,o);editing=false;draft=null;render()}catch(e){alert("저장하지 못했어요: "+(e.message||e.code))}
+}
+async function del(id){
+  try{const old=chars.find(x=>x.id===id)||{};await db.doc("characters/"+id).delete();await cleanup(old,{});editing=false;draft=null;confirmDel=false;nav("characters")}catch(e){alert("삭제하지 못했어요: "+(e.message||e.code))}
+}
+
+
+const imgCache=new Map();
+async function imgData(id){if(imgCache.has(id))return imgCache.get(id);let u="";try{const r=await db.doc("images/"+id).get();u=r.exists?r.data().data:""}catch(e){}if(u)imgCache.set(id,u);return u}
+function lazyImg(id,cls){const i=el("img",{class:cls||"",alt:""});imgData(id).then(u=>{if(u)i.src=u});return i}
+async function lightbox(id){const u=await imgData(id);if(!u)return;const o=el("div",{class:"lb",onclick:()=>o.remove()},el("img",{src:u,alt:""}));document.body.append(o)}
+async function shrink(file,max,sq){
+  const bmp=await createImageBitmap(file);let sw=bmp.width,sh=bmp.height,sx=0,sy=0;
+  if(sq){const m=Math.min(sw,sh);sx=(sw-m)/2;sy=(sh-m)/2;sw=sh=m}
+  let k=Math.min(1,max/Math.max(sw,sh)),d="";
+  for(let i=0;i<8;i++){const cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(sw*k));cv.height=Math.max(1,Math.round(sh*k));cv.getContext("2d").drawImage(bmp,sx,sy,sw,sh,0,0,cv.width,cv.height);d=cv.toDataURL("image/webp",.85);if(d.length<650000)break;k*=.8}
+  return d}
+const idsOf=c=>[c.standing,...(c.expressions||[]).map(x=>x.id)].filter(Boolean);
+async function cleanup(old,o){const keep=new Set(idsOf(o));const drop=new Set([...idsOf(old),...((draft&&draft._added)||[])].filter(i=>!keep.has(i)));for(const i of drop){try{await db.doc("images/"+i).delete()}catch(e){}}}
+function cancelEdit(){const dr=draft;if(dr&&dr._added){const keep=new Set(idsOf(chars.find(x=>x.id===dr._id)||{}));dr._added.filter(i=>!keep.has(i)).forEach(i=>db.doc("images/"+i).delete().catch(()=>{}))}editing=false;draft=null;render()}
+function imgBlock(d){
+  const ex=d.expressions||[],items=[],out=el("div");
+  if(d.standing)items.push({id:d.standing,label:"기본"});
+  ex.forEach(x=>items.push(x));
+  if(!items.length)return out;
+  let cur=null;const thumbs=[];
+  const main=el("img",{class:"stand",alt:"",onclick:()=>{if(cur)lightbox(cur)}});
+  const show=(it,t)=>{cur=it.id;imgData(it.id).then(u=>{if(u&&cur===it.id)main.src=u});thumbs.forEach(x=>x.classList.toggle("sel",x===t))};
+  const row=el("div",{class:"exg"},...items.map(it=>{const t=el("div",{class:"ex pick",onclick:()=>show(it,t)},lazyImg(it.id),el("div",{class:"mut"},it.label||""));thumbs.push(t);return t}));
+  out.append(el("div",{class:"sec"},el("h3",{},"스탠딩 · 표정"),main,items.length>1?el("div",{class:"mut",style:"text-align:center;margin-top:10px"},"표정을 누르면 이미지가 바뀌어요"):"",items.length>1?row:""));
+  show(items[0],thumbs[0]);
+  return out}
+function pick(multi,fn){const i=el("input",{type:"file",accept:"image/*",style:"margin-top:6px;max-width:100%"});if(multi)i.multiple=true;i.onchange=async()=>{const f=[...i.files];if(!f.length)return;i.disabled=true;try{await fn(f)}catch(e){alert("이미지를 올리지 못했어요: "+(e.message||e.code||e))}render()};return i}
+async function putImg(file,max){const data=await shrink(file,max,false);const iid=Date.now().toString(36)+Math.random().toString(36).slice(2,5);await db.doc("images/"+iid).set({data,by:myId,at:Date.now()});imgCache.set(iid,data);(draft._added=draft._added||[]).push(iid);return iid}
+function imgEditor(){
+  const d=draft;
+  const ico=el("div",{class:"av",style:"width:72px;height:72px;border-radius:50%;background:"+(d.color||COLORS[0])+";font-size:28px;flex:none;overflow:hidden"},d.icon?el("img",{src:d.icon,alt:""}):(d.name||"?").charAt(0));
+  const items=d.expressions.map((x,i)=>el("div",{class:"ex"},lazyImg(x.id),el("input",{type:"text",value:x.label||"",placeholder:"표정 이름",oninput:e=>{x.label=e.target.value}}),el("button",{class:"btn danger",style:"padding:2px 10px;margin-top:4px",onclick:()=>{d.expressions.splice(i,1);render()}},"삭제")));
+  return [el("h3",{},"이미지"),
+    el("label",{},"얼굴 아이콘 (가운데 정사각형으로 잘려요)"),el("div",{class:"row",style:"margin:6px 0;align-items:center"},ico,pick(0,async f=>{d.icon=await shrink(f[0],160,true)}),d.icon?el("button",{class:"btn ghost",onclick:()=>{d.icon="";render()}},"지우기"):""),
+    el("label",{},"스탠딩 이미지"),d.standing?lazyImg(d.standing,"stand sm"):"",pick(0,async f=>{d.standing=await putImg(f[0],1100)}),
+    el("label",{},"표정 이미지 (여러 장 선택 가능)"),el("div",{class:"exg"},...items),pick(1,async f=>{for(const x of f)d.expressions.push({id:await putImg(x,1100),label:"표정"})})]}
+document.getElementById("home").addEventListener("click",()=>nav("home"));
+document.getElementById("tabs").addEventListener("click",e=>{const t=e.target.dataset&&e.target.dataset.t;if(t)nav(t)});
+window.addEventListener("hashchange",()=>{if(!(editing&&curId()))editing=false;editSite=null;render()});
+
+(async()=>{
+  render();
+  try{
+    db=await claude.use("db");user=await claude.use("user");
+    if(user){try{myId=await user.id();const me=await user.me();if(me&&me.name)document.getElementById("who").textContent=me.name+" 님"}catch(e){}}
+    if(!db){render();return}
+    db.doc("site/home").onSnapshot(s=>{site=s.exists?s.data():{};if(!editSite&&!curId()&&location.hash.slice(1)!=="characters")render()},()=>{});
+    const t=setTimeout(()=>{if(!loaded){loaded=true;render()}},10000);
+    db.collection("characters").onSnapshot(s=>{clearTimeout(t);chars=s.docs.map(d=>({id:d.id,...d.data()}));loaded=true;if(!editing||!curId())render();else if(!chars.find(x=>x.id===curId()))render()},
+      e=>{clearTimeout(t);loaded=true;render()});
+  }catch(e){db=null;render()}
+})();
+</script>
+</body>
+</html>
