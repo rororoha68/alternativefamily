@@ -81,7 +81,7 @@ input[type=text],textarea,#login input{border-radius:12px}
 .hero::before{width:200px;height:200px;right:-50px;top:-70px}.hero::after{width:120px;height:120px;right:90px;bottom:-60px}
 .hero>*{position:relative;z-index:1}
 .hero h2{font-size:32px;margin:0 0 6px;text-shadow:0 2px 10px rgba(0,0,0,.15)}
-.hero .tag{background:rgba(255,255,255,.24)!important;color:#fff!important}
+.hero .tag{background:rgba(255,255,255,.24)!important;color:inherit!important}
 .sec{border-radius:18px;box-shadow:0 1px 8px rgba(80,50,30,.05);padding:16px 20px}
 .sec h3{color:var(--acc);font-weight:700;letter-spacing:.06em}
 .world{font-family:"Gowun Batang","Noto Serif KR",serif;font-size:17px;line-height:2}
@@ -95,6 +95,11 @@ input[type=text],textarea,#login input{border-radius:12px}
 .lb{position:fixed;inset:0;z-index:98;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
 .lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
 .ex.pick{cursor:pointer}.ex.sel img{outline:2px solid var(--acc);outline-offset:2px}.stand{cursor:zoom-in}
+#app.narrow{max-width:620px;margin:0 auto}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 8px 28px rgba(80,50,30,.12);padding-bottom:16px}
+.dcard .hero{border-radius:0;box-shadow:none}
+.dcard .sec{margin:12px 14px 0;box-shadow:none}.dcard .facts{margin:12px 14px 0}.dcard>.mut,.dcard>.empty{padding:0 20px}
+.sw button{border-color:var(--line)}
 </style>
 </head>
 <body>
@@ -112,12 +117,7 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getFirestore,doc,collection,setDoc,deleteDoc,getDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 // ▼ Firebase 콘솔 > 프로젝트 설정 > 내 앱(웹)에서 복사한 값으로 바꿔주세요
-const firebaseConfig={ apiKey: "AIzaSyCtL1tT6RlCMQjFNc2XjDaOOhJpmsZ_ry4",
-  authDomain: "family-3659d.firebaseapp.com",
-  projectId: "family-3659d",
-  storageBucket: "family-3659d.firebasestorage.app",
-  messagingSenderId: "864038101145",
-  appId: "1:864038101145:web:7dd075b89883935cdb9808"};
+const firebaseConfig={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT",appId:"YOUR_APP_ID"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),fs=getFirestore(app);
 const $=id=>document.getElementById(id),ov=$("login"),msg=$("lmsg");
 let ready,resolveReady;ready=new Promise(r=>resolveReady=r);
@@ -150,7 +150,7 @@ window.claude={use:async n=>{if(n==="db"){await ready;return db}if(n==="user")re
 </div>
 <script type="module">
 const COLORS=["#d9705a","#e8a15b","#8fae7e","#6fa5a0","#8b87c9","#c97fa5"];
-const FIELDS=[["species","종족/종류"],["age","나이"],["role","역할/직업"],["height","키"]];
+const FIELDS=[["age","나이"],["role","역할/직업"],["height","키"]];
 const LONG=[["appearance","외모"],["personality","성격"],["backstory","배경 이야기"],["relations","관계"],["notes","기타 메모"]];
 let db=null,user=null,myId=null,chars=[],loaded=false,editing=false,draft=null,confirmDel=false,q="",site={},editSite=null;
 const app=document.getElementById("app");
@@ -162,7 +162,7 @@ function tagsOf(s){return (s||"").split(",").map(x=>x.trim()).filter(Boolean)}
 async function nameOf(id){if(!id||!user)return"";try{const p=await user.profiles([id]);return p[id]&&p[id].name||"누군가"}catch(e){return"누군가"}}
 
 function render(){
-  setTabs();
+  setTabs();app.className=curId()?"narrow":"";
   if(!db){app.replaceChildren(el("div",{class:"empty"},"로그인이 필요해요. claude.ai에 로그인한 상태에서 열어주세요."));return}
   if(!loaded){app.replaceChildren(el("div",{class:"empty"},"불러오는 중…"));return}
   const id=curId();
@@ -180,7 +180,7 @@ function renderHome(){
   fillGrid();
 }
 function setTabs(){const t=(curId()||location.hash.slice(1)==="characters")?"characters":"home";document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
-function cardOf(c){return el("div",{class:"card",onclick:()=>nav("c-"+c.id)},el("div",{class:"av",style:"background:"+(c.color||COLORS[0])},(c.icon?el("img",{src:c.icon,alt:""}):(c.name||"?").charAt(0))),el("div",{class:"b"},el("div",{class:"n"},c.name||"이름 없음"),el("div",{class:"mut"},c.tagline||c.species||"")))}
+function cardOf(c){return el("div",{class:"card",onclick:()=>nav("c-"+c.id)},el("div",{class:"av",style:"background:"+(c.color||COLORS[0])+";color:"+ink(c.color||COLORS[0])},(c.icon?el("img",{src:c.icon,alt:""}):(c.name||"?").charAt(0))),el("div",{class:"b"},el("div",{class:"n"},c.name||"이름 없음"),el("div",{class:"mut"},c.tagline||"")))}
 function renderWorld(){
   editing=false;confirmDel=false;
   const acts=el("div",{class:"row"});
@@ -206,12 +206,12 @@ async function saveSite(){
 function fillGrid(){
   const g=document.getElementById("grid");if(!g)return;
   const k=q.trim().toLowerCase();
-  const list=chars.filter(c=>!k||(c.name+" "+(c.tags||"")+" "+(c.species||"")).toLowerCase().includes(k))
+  const list=chars.filter(c=>!k||(c.name+" "+(c.tags||"")).toLowerCase().includes(k))
     .sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
   if(!list.length){g.replaceChildren(el("div",{class:"empty",style:"grid-column:1/-1"},chars.length?"검색 결과가 없어요.":"아직 캐릭터가 없어요. 첫 캐릭터를 추가해 보세요!"));return}
   g.replaceChildren(...list.map(c=>el("div",{class:"card",onclick:()=>nav("c-"+c.id)},
-    el("div",{class:"av",style:"background:"+(c.color||COLORS[0])},(c.icon?el("img",{src:c.icon,alt:""}):(c.name||"?").charAt(0))),
-    el("div",{class:"b"},el("div",{class:"n"},c.name||"이름 없음"),el("div",{class:"mut"},c.tagline||c.species||""),
+    el("div",{class:"av",style:"background:"+(c.color||COLORS[0])+";color:"+ink(c.color||COLORS[0])},(c.icon?el("img",{src:c.icon,alt:""}):(c.name||"?").charAt(0))),
+    el("div",{class:"b"},el("div",{class:"n"},c.name||"이름 없음"),el("div",{class:"mut"},c.tagline||""),
       el("div",{class:"tags"},...tagsOf(c.tags).slice(0,3).map(t=>el("span",{class:"tag"},t)))))));
 }
 
@@ -240,17 +240,17 @@ function renderDetail(c,id){
   if(!editing){
     const facts=FIELDS.filter(f=>d[f[0]]).map(f=>el("div",{class:"sec",style:"margin:0"},el("h3",{},f[1]),el("p",{},d[f[0]])));
     const secs=LONG.filter(f=>d[f[0]]).map(f=>el("div",{class:"sec"},el("h3",{},f[1]),el("p",{},d[f[0]])));
-    app.replaceChildren(acts,
-      el("div",{class:"hero",style:"background:"+(d.color||COLORS[0])},el("div",{class:"av"},(d.icon?el("img",{src:d.icon,alt:""}):(d.name||"?").charAt(0))),
-        el("div",{},el("h2",{},d.name||"이름 없음"),el("div",{},d.tagline||""),el("div",{class:"tags"},...tagsOf(d.tags).map(t=>el("span",{class:"tag",style:"color:#fff;border-color:rgba(255,255,255,.5)"},t))))),
+    app.replaceChildren(acts,el("div",{class:"dcard"},
+      el("div",{class:"hero",style:"background:"+(d.color||COLORS[0])+";color:"+ink(d.color||COLORS[0])},el("div",{class:"av"},(d.icon?el("img",{src:d.icon,alt:""}):(d.name||"?").charAt(0))),
+        el("div",{},el("h2",{},d.name||"이름 없음"),el("div",{},d.tagline||""),el("div",{class:"tags"},...tagsOf(d.tags).map(t=>el("span",{class:"tag"},t))))),
       imgBlock(d),facts.length?el("div",{class:"facts"},...facts):"",
       ...secs,
       !facts.length&&!secs.length?el("div",{class:"empty"},"아직 적힌 설정이 없어요. 수정 버튼으로 채워 보세요."):"",
-      meta);
+      meta));
   }else{
     const inp=(k,l)=>[el("label",{},l),el("input",{type:"text",value:d[k]||"",oninput:e=>{draft[k]=e.target.value}})];
     const area=(k,l)=>[el("label",{},l),el("textarea",{oninput:e=>{draft[k]=e.target.value}},d[k]||"")];
-    const sw=el("div",{class:"sw"},...COLORS.map(col=>el("button",{class:col===d.color?"on":"",style:"background:"+col,onclick:e=>{draft.color=col;e.target.parentNode.querySelectorAll("button").forEach(b=>b.classList.remove("on"));e.target.classList.add("on")}})));
+    const sw=colorPicker();
     app.replaceChildren(acts,el("div",{class:"sec"},...imgEditor()),el("div",{class:"sec"},
       ...inp("name","이름"),...inp("tagline","한 줄 소개"),el("label",{},"대표 색"),sw,
       ...FIELDS.flatMap(f=>inp(f[0],f[1])),...inp("tags","태그 (쉼표로 구분)"),...LONG.flatMap(f=>area(f[0],f[1]))));
@@ -302,6 +302,21 @@ function imgEditor(){
     el("label",{},"얼굴 아이콘 (가운데 정사각형으로 잘려요)"),el("div",{class:"row",style:"margin:6px 0;align-items:center"},ico,pick(0,async f=>{d.icon=await shrink(f[0],160,true)}),d.icon?el("button",{class:"btn ghost",onclick:()=>{d.icon="";render()}},"지우기"):""),
     el("label",{},"스탠딩 이미지"),d.standing?lazyImg(d.standing,"stand sm"):"",pick(0,async f=>{d.standing=await putImg(f[0],1100)}),
     el("label",{},"표정 이미지 (여러 장 선택 가능)"),el("div",{class:"exg"},...items),pick(1,async f=>{for(const x of f)d.expressions.push({id:await putImg(x,1100),label:"표정"})})]}
+
+const PALETTE=[...COLORS,"#e06c75","#c0392b","#f4b942","#2f4858","#5b8def","#9b59b6","#1abc9c","#7f8c8d","#3d2b1f","#f2a7c3","#b5d99c","#ffffff"];
+const okHex=v=>/^#[0-9a-fA-F]{6}$/.test(v||"");
+function ink(c){if(!okHex(c))return"#fff";const n=parseInt(c.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return(0.299*r+0.587*g+0.114*b)>165?"#2a1f1a":"#fff"}
+function colorPicker(){
+  const cur=draft.color||COLORS[0];
+  const hex=el("input",{type:"text",value:cur,maxlength:"7",placeholder:"#d9705a",style:"width:110px"});
+  const pk=el("input",{type:"color",value:okHex(cur)?cur:COLORS[0],style:"width:44px;height:36px;padding:0;border:0;background:none;cursor:pointer"});
+  const wrap=el("div");
+  const set=(c,from)=>{draft.color=c;if(from!=="h")hex.value=c;if(from!=="p"&&okHex(c))pk.value=c;wrap.querySelectorAll(".sw button").forEach(b=>b.classList.toggle("on",b.dataset.c===c.toLowerCase()))};
+  const sw=el("div",{class:"sw"},...PALETTE.map(c=>el("button",{"data-c":c,style:"background:"+c,onclick:()=>set(c)})));
+  pk.oninput=()=>set(pk.value,"p");
+  hex.oninput=()=>{let v=hex.value.trim();if(v&&v[0]!=="#")v="#"+v;if(okHex(v))set(v,"h")};
+  wrap.append(sw,el("div",{class:"row",style:"align-items:center;margin:10px 0 0"},pk,hex,el("span",{class:"mut"},"팔레트, 색상 선택기, 컬러코드 중 편한 방법으로")));
+  set(cur);return wrap}
 document.getElementById("home").addEventListener("click",()=>nav("home"));
 document.getElementById("tabs").addEventListener("click",e=>{const t=e.target.dataset&&e.target.dataset.t;if(t)nav(t)});
 window.addEventListener("hashchange",()=>{if(!(editing&&curId()))editing=false;editSite=null;render()});
